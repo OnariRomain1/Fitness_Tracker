@@ -1,0 +1,106 @@
+
+@page "/projects"
+@rendermode InteractiveServer
+
+@using Microsoft.EntityFrameworkCore
+@using BlazorApp1.Data
+@using BlazorApp1.Models
+
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<h1>Workouts</h1>
+
+<input @bind="newTitle"
+       placeholder="Workout title" />
+<input @bind="newWorkoutName"
+       placeholder="Muscle Name" />
+<input @bind="newDescription"
+       placeholder="Description" />
+
+<button @onclick="AddProject" disabled="@isBusy">
+    Add Workout 
+</button>
+
+@if (isBusy)
+{
+    <p>Processing...</p>
+}
+
+@if (projects.Count == 0)
+{
+    <p>No projects found.</p>
+}
+else
+{
+    @foreach (var project in projects)
+    {
+        <div @key="project.Id">
+            <h3>@project.Title</h3>
+            <p>@project.CreatedAt.ToShortDateString()</p>
+            <h3>@project.WorkoutName</h3>
+            <h3>@project.Description</h3>
+        </div>
+    }
+}
+
+@code {
+    private List<Workout> projects = new();
+    private string newTitle = "";
+    private bool isBusy;
+    private string newWorkoutName = "";
+
+    private string newDescription = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProjects();
+    }
+
+    private async Task LoadProjects()
+    {
+        await using var db =
+            await DbFactory.CreateDbContextAsync();
+
+        projects = await db.ArtProjects
+            .AsNoTracking()
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+    }
+
+    private async Task AddProject()
+    {
+        if (isBusy || string.IsNullOrWhiteSpace(newTitle) ||string.IsNullOrWhiteSpace(newWorkoutName) ||string.IsNullOrWhiteSpace(newDescription) )
+            return;
+
+        isBusy = true;
+
+        try
+        {
+            await using var db =
+                await DbFactory.CreateDbContextAsync();
+
+            var project = new Workout
+            {
+                Title = newTitle.Trim(),
+                Description = newDescription.Trim(),
+                WorkoutName = newWorkoutName.Trim()
+                
+            };
+
+            db.ArtProjects.Add(project);
+
+            await db.SaveChangesAsync();
+
+            newTitle = "";
+            newDescription = "";
+            newWorkoutName = "";
+            await LoadProjects();
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    
+}

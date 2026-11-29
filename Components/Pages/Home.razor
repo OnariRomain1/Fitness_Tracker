@@ -1,0 +1,37 @@
+﻿@page "/Workouts"
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<div style="flex flex-col w-50% h-50%">
+    <h1> Welcome</h1>  
+    <p>Current Count: @count</p>
+
+    <button @onclick="Increment">
+        Increment
+    </button>
+
+    <button @onclick="Decrement">
+        Decrement
+    </button>
+
+</div>
+
+
+
+
+
+
+@code {
+    private int count = 0;
+
+    private void Increment()
+    {
+        count++;
+    }
+
+    private void Decrement()
+    {
+        count--;
+    }
+}

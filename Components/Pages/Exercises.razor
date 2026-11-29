@@ -1,0 +1,76 @@
+@page "/exercises"
+@rendermode InteractiveServer
+
+@using System.Text
+@using BlazorApp1.Models
+@using BlazorApp1.Services
+@inject ExerciseService ExerciseService
+
+<div class="exercises-page">
+    <h1>Exercise Library</h1>
+     <div class="search-bar">
+        <input type="text" class="exercise-search"  placeholder="Exercise Name"/>
+
+
+    </div>
+    @foreach (var exercise in exercises)
+    {
+        <div class="exercise-container">
+           
+            <div class="exercise-header">
+                 @foreach (var image in exercise.Images)
+                    {
+                        
+                        <img class ="exercise-image" src="Images/exercises/@image"/>
+                    }
+                <h2 class="bbh-bogle-regular ">@exercise.Name.ToUpper()</h2>
+                  
+            </div>
+            
+                
+                @foreach (var primaryMuscle in exercise.PrimaryMuscles){
+                    <h3 class="bbh-bogle-regular ">@primaryMuscle.ToUpper()</h3>
+                }
+                <div class="exercise-description">
+                    @foreach (var instruction in exercise.Instructions)
+                    {
+                        <ul>
+                            <li>
+                                <p class="fig-tree">@instruction</p>
+                            </li>
+                        </ul>
+                    }
+                </div>
+
+                <div class="exercise-set-display">
+                    
+                    <form>
+                        <button class="exercise-button" >AddSet</button>
+                        <label for="eWeight">Weight</label>
+                        <input type="number"  id="eWeight" class="exercise-sets"  placeholder="0"/>
+                        <div class="dropdown">
+                            <button class="drop-button">lbs</button>
+                            <div class="dropdown-content">
+                                <h3>kg</h3>
+                            </div>
+                        </div>
+                        
+                        
+                        <label for="eRep">Reps</label>
+                        <input type="number" class="exercise-reps" id="eRep"  placeholder="0"/>
+                    </form>
+                </div>
+        
+        </div>
+    }
+</div>
+
+@code {
+    private List<ExerciseJson> exercises = [];
+    private  StringBuilder sb = new StringBuilder("Images/exercises/");
+
+    protected override async Task OnInitializedAsync()
+    {
+        exercises = await ExerciseService.GetExercisesAsync();
+    }
+}
