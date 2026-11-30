@@ -97,7 +97,7 @@ label{
     margin-right: 10px;
 
 }
-form{
+.exercise-set-display{
     display: flex;
     flex-direction: row;
     justify-content: center;
