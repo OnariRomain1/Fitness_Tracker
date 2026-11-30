@@ -61,7 +61,7 @@ else
         await using var db =
             await DbFactory.CreateDbContextAsync();
 
-        projects = await db.ArtProjects
+        projects = await db.Workouts
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
@@ -87,7 +87,7 @@ else
                 
             };
 
-            db.ArtProjects.Add(project);
+            db.Workouts.Add(project);
 
             await db.SaveChangesAsync();
 

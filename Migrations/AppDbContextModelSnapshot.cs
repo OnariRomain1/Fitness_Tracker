@@ -47,7 +47,7 @@ namespace BlazorApp1.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ArtProjects");
+                    b.ToTable("Workouts");
                 });
 #pragma warning restore 612, 618
         }

@@ -12,8 +12,6 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<Workout> ArtProjects
-        => Set<Workout>();
-
+   public DbSet<Workout> Workouts { get; set; }
     
 }

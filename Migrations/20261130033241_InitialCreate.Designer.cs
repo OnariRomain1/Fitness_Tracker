@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace BlazorApp1.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261120201211_AddWorkoutName")]
-    partial class AddWorkoutName
+    [Migration("20261130033241_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -50,7 +50,7 @@ namespace BlazorApp1.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ArtProjects");
+                    b.ToTable("Workouts");
                 });
 #pragma warning restore 612, 618
         }
